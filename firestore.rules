@@ -1,0 +1,58 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Public catalogue/content. Keep writes admin-only (use Firebase Console
+    // or a trusted server to publish products/articles/schemes).
+    match /products/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /articles_fruits/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /articles_machines/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /yojnas/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Each signed-in farmer can read/write only their own profile.
+    match /users/{uid} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Orders are private to the authenticated farmer who created them.
+    match /orders/{orderId} {
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid;
+      allow read, update, delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // Community posts can be read by signed-in users; authors can modify
+    // only their own post.
+    match /posts/{postId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+    }
+
+    // Product reviews: public read, signed-in users can create a review
+    // identifying themselves as the author.
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid;
+      allow update, delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+    }
+  }
+}

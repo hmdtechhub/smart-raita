@@ -1,0 +1,60 @@
+name: smart_raita
+description: "Smart Raita — a farmer's companion app. Weather, mandi (APMC) prices, agri-shop, community feed, articles and government yojnas."
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.6
+
+  # State management (reactive, ChangeNotifier-based -- no manual setState trees)
+  provider: ^6.1.2
+
+  # Networking (OpenWeatherMap + data.gov.in APMC live APIs)
+  http: ^1.2.1
+
+  # Local, cross-platform (web + mobile) persistence for session/cart/orders/posts
+  shared_preferences: ^2.2.3
+
+  # Date formatting ("2 hours ago", forecast day labels, order dates)
+  intl: ^0.19.0
+
+  # Pull-to-refresh + smooth image loading states are handled with built-in
+  # widgets only, so no extra image/network packages are required — this
+  # keeps the dependency surface small and avoids version-conflict bugs.
+
+  # Device GPS location, for "weather at my current location"
+  geolocator: ^12.0.0
+
+  # mailto: links for "Forgot password" / "Contact seller"
+  url_launcher: ^6.3.0
+
+  # OPTIONAL Firebase support (Google Sign-In + Firestore backend).
+  # These compile and run fine with zero setup — every call to them is
+  # wrapped in try/catch and the app falls back to local auth/storage
+  # automatically if no Firebase project is configured yet.
+  # See README.md -> "Connecting your own Firebase project" to activate.
+  firebase_core: ^3.3.0
+  firebase_auth: ^5.1.2
+  google_sign_in: ^6.2.1
+  cloud_firestore: ^5.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/products/
+    - assets/images/articles/
+    - assets/images/schemes/
+    - assets/images/community/
+    - assets/images/mandi/
+  # Bundled topic-matched images are used where a random remote image
+  # service could return a mismatched crop, product or machine.
